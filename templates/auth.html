@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<div class="auth"><p class="eyebrow">WELCOME TO BREW & BITE</p><h1>{{ 'Create account' if mode=='register' else 'Welcome back' }}</h1><p>{{ 'Join us for delicious moments.' if mode=='register' else 'Login to manage your orders and bookings.' }}</p><form method="post">
+{% if mode=='register' %}<label>Full name</label><input name="name" required><label>Mobile number</label><input name="phone" type="tel">{% endif %}
+<label>Email address</label><input name="email" type="email" required><label>Password</label><input name="password" type="password" minlength="6" required><button class="btn full">{{ 'Create Account' if mode=='register' else 'Login' }}</button></form>
+<p class="muted">{% if mode=='register' %}Already registered? <a href="/login">Login</a>{% else %}New here? <a href="/register">Create an account</a>{% endif %}</p></div>{% endblock %}
